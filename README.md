@@ -10,19 +10,18 @@ For example, selecting lines in a file inserts a reference like:
 @"src/pages/example.md L12-L28"
 ```
 
-## Use
+## Install and use
 
-1. Run `npm install`.
-2. Run `npm run package` to create `selection-reference-terminal-0.1.2.vsix`.
-3. Install it into your VS Code user profile:
+Install **Selection Reference to Terminal** from the VS Code Extensions view,
+or run:
 
-   ```sh
-   code --install-extension selection-reference-terminal-0.1.2.vsix
-   ```
+```sh
+code --install-extension damaohub.selection-reference-terminal
+```
 
-4. In any VS Code workspace, activate the integrated terminal running your CLI.
-5. Select code and right-click **Send Selection Location to Terminal** (or run
-   it from the Command Palette).
+In any VS Code workspace, activate the integrated terminal running your CLI.
+Select code and right-click **Send Selection Location to Terminal** (or run it
+from the Command Palette).
 
 The extension inserts a reference such as `@"src/file.ts L12-L28"` into the
 active terminal without pressing Enter. It does not show a terminal picker or a
@@ -31,6 +30,8 @@ currently waiting for Agent input.
 
 ## Development
 
+- Run `npm install` to install development dependencies.
+- Run `npm run package` to create a `.vsix` package for local testing.
 - `npm test` compiles the extension and runs focused reference-format tests.
 - `npm run check` type-checks without emitting files.
 - Press `F5` when this directory is open in VS Code to launch an Extension
