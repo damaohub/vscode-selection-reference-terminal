@@ -1,0 +1,50 @@
+{
+  "name": "selection-reference-terminal",
+  "displayName": "Selection Reference to Terminal",
+  "description": "Send the active editor selection's file and line reference to a VS Code integrated terminal.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/damaohub/vscode-selection-reference-terminal.git"
+  },
+  "version": "0.1.2",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:selectionReferenceTerminal.sendToTerminal"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "selectionReferenceTerminal.sendToTerminal",
+        "title": "Send Selection Location to Terminal",
+        "category": "Selection Reference"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "selectionReferenceTerminal.sendToTerminal",
+          "when": "editorHasSelection",
+          "group": "navigation@10"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "check": "tsc -p . --noEmit",
+    "test": "npm run compile && node --test test/*.test.cjs",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.6.3"
+  }
+}
