@@ -7,7 +7,7 @@
     "url": "https://github.com/damaohub/vscode-selection-reference-terminal.git"
   },
   "version": "0.1.2",
-  "publisher": "local",
+  "publisher": "damaohub",
   "engines": {
     "vscode": "^1.90.0"
   },
